@@ -1,0 +1,27 @@
+# macOS
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# PyTorch
+*.pt
+*.pth
+*.ckpt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data & outputs
+data/
+runs/
+logs/
+wandb/
