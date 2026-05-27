@@ -1,6 +1,7 @@
 import torch
 from torch.utils.data import DataLoader
-
+from pathlib import Path
+from utils.visualize import save_image_mask
 from datasets.loveda import LoveDADataset
 
 
@@ -18,6 +19,14 @@ def main():
     sample = dataset[0]
     image = sample["image"]
     mask = sample["mask"]
+
+    save_dir = Path("outputs/debug")
+    save_dir.mkdir(parents=True, exist_ok=True)
+    save_image_mask(
+        image,
+        mask,
+        save_path=save_dir / "sample_0.png"
+    )
 
     print("Single sample:")
     print("image shape:", image.shape)
