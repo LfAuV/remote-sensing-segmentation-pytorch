@@ -3,7 +3,7 @@ from torch.utils.data import DataLoader
 from pathlib import Path
 from utils.visualize import save_image_mask
 from datasets.loveda import LoveDADataset
-
+from utils.metrics import pixel_accuracy, mean_iou
 
 def main():
     dataset = LoveDADataset(
@@ -40,10 +40,17 @@ def main():
         batch_size=2,
         shuffle=True,
         num_workers=0,
-        pin_memory=True,
+        pin_memory=False,
     )
 
     batch = next(iter(dataloader))
+
+    masks = batch["mask"]
+
+    fake_pred = masks.clone()
+
+    print("fake pred pixel acc:", pixel_accuracy(fake_pred, masks))
+    print("fake pred mIoU:", mean_iou(fake_pred, masks))
 
     print("\nBatch:")
     print("batch image shape:", batch["image"].shape)
